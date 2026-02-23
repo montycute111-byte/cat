@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catstagram</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header card">
+        <div>
+          <h1>Catstagram</h1>
+          <p>Only cat photos. No exceptions.</p>
+        </div>
+        <span class="badge">Cat-Only Feed</span>
+      </header>
+
+      <section class="grid">
+        <aside class="column">
+          <article class="card">
+            <h2>Account</h2>
+            <p id="authStatusText" class="auth-status"></p>
+            <div id="authForms" class="auth-forms">
+              <form id="signupForm" class="stack">
+                <h3>Sign up</h3>
+                <label>
+                  Username
+                  <input name="username" type="text" maxlength="20" required />
+                </label>
+                <label>
+                  Password
+                  <input name="password" type="password" minlength="4" required />
+                </label>
+                <label>
+                  Pet name
+                  <input name="petName" type="text" maxlength="24" required />
+                </label>
+                <label>
+                  Breed / type
+                  <input name="breed" type="text" maxlength="30" required />
+                </label>
+                <label>
+                  Bio
+                  <textarea name="bio" maxlength="140"></textarea>
+                </label>
+                <button type="submit">Create account</button>
+              </form>
+
+              <form id="loginForm" class="stack">
+                <h3>Log in</h3>
+                <label>
+                  Username
+                  <input name="username" type="text" maxlength="20" required />
+                </label>
+                <label>
+                  Password
+                  <input name="password" type="password" minlength="4" required />
+                </label>
+                <button type="submit">Log in</button>
+              </form>
+            </div>
+            <button id="logoutBtn" type="button" class="secondary hidden">Log out</button>
+            <p id="authError" class="error" role="alert"></p>
+          </article>
+
+          <article class="card">
+            <h2>Your Pet Profile</h2>
+            <form id="profileForm" class="stack">
+              <label>
+                Pet name
+                <input name="petName" type="text" maxlength="24" required />
+              </label>
+              <label>
+                Breed / type
+                <input name="breed" type="text" maxlength="30" placeholder="Tabby, Maine Coon..." required />
+              </label>
+              <label>
+                Bio
+                <textarea name="bio" maxlength="140" placeholder="Professional napper and keyboard inspector."></textarea>
+              </label>
+              <button type="submit">Save profile</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Create Post</h2>
+            <form id="postForm" class="stack">
+              <label>
+                Cat photo from your files
+                <input name="imageFile" type="file" accept="image/*" required />
+              </label>
+              <label>
+                Caption
+                <textarea name="caption" maxlength="200" placeholder="Caught in 4K committing tiny crimes." required></textarea>
+              </label>
+              <p id="postError" class="error" role="alert"></p>
+              <button type="submit">Post cat photo</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Community</h2>
+            <label>
+              Search accounts
+              <input id="accountSearch" type="search" placeholder="Search @username or pet name" />
+            </label>
+            <div id="usersList" class="users-list"></div>
+            <h3>Friends</h3>
+            <ul id="friendsList" class="friend-list"></ul>
+          </article>
+
+          <article class="card">
+            <h2>Messages</h2>
+            <div id="messageFriendsList" class="message-friends-list"></div>
+            <div id="messageThread" class="message-thread"></div>
+            <form id="messageForm" class="message-form">
+              <input
+                id="messageInput"
+                name="message"
+                type="text"
+                maxlength="220"
+                placeholder="Message a friend..."
+                required
+              />
+              <button type="submit">Send</button>
+            </form>
+            <p id="messageError" class="error" role="alert"></p>
+          </article>
+        </aside>
+
+        <section class="column wide">
+          <article class="card profile-preview">
+            <img id="profileAvatar" alt="Pet avatar" />
+            <div>
+              <h2 id="profileName"></h2>
+              <p id="profileBreed"></p>
+              <p id="profileBio"></p>
+            </div>
+          </article>
+
+          <article id="publicProfileCard" class="card public-profile">
+            <div class="public-profile-head">
+              <img id="publicProfileAvatar" alt="Profile avatar" />
+              <div>
+                <h2 id="publicProfileName"></h2>
+                <p id="publicProfileMeta"></p>
+                <p id="publicProfileBio"></p>
+                <p id="publicProfileStats"></p>
+              </div>
+              <button id="followBtn" type="button">Follow</button>
+            </div>
+            <section id="publicProfilePosts" class="profile-post-grid"></section>
+          </article>
+
+          <section id="feed" class="feed"></section>
+        </section>
+      </section>
+    </main>
+
+    <template id="postTemplate">
+      <article class="card post">
+        <header class="post-head">
+          <div class="post-author">
+            <img class="avatar" alt="Author avatar" />
+            <div>
+              <h3><button class="author-link" type="button"></button></h3>
+              <p class="meta"></p>
+            </div>
+          </div>
+          <button class="like-btn" type="button">Like</button>
+        </header>
+
+        <img class="post-image" alt="Cat photo" />
+        <p class="caption"></p>
+        <p class="likes"></p>
+
+        <ul class="comments"></ul>
+
+        <form class="comment-form">
+          <input name="comment" type="text" maxlength="120" placeholder="Add a comment..." required />
+          <button type="submit">Comment</button>
+        </form>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
